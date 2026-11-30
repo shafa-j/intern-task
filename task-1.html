@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Orange Box Design</title>
+
+    <style>
+        .container {
+            width: 700px;
+            height: 500px;
+            background-color: orangered;
+            position: relative;
+        }
+
+        .box {
+            width: 120px;
+            height: 110px;
+
+            position: absolute;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            color: white;
+            font-size: 25px;
+        }
+
+        /* 1 - Top Left */
+        .box1 {
+            top: 10px;
+            left: 10px;
+            background-color: #38c4c4;
+        }
+
+        /* 2 - Top Right */
+        .box2 {
+            top: 10px;
+            right: 10px;
+            background-color: yellow;
+        }
+
+        /* 3 - Bottom Left */
+        .box3 {
+            bottom: 10px;
+            left: 10px;
+            background-color: #c33b91;
+        }
+
+        /* 4 - Bottom Right */
+        .box4 {
+            bottom: 10px;
+            right: 10px;
+            background-color: #287bd4;
+        }
+
+        /* 5 - Centre */
+        .box5 {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #55d3b0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="box box1">1</div>
+
+        <div class="box box2">2</div>
+
+        <div class="box box3">3</div>
+
+        <div class="box box4">4</div>
+
+        <div class="box box5">5</div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nature - Home Page</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* BODY */
+
+        body {
+            min-height: 100vh;
+
+            background-color: blueviolet;
+
+            background-image:url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoG0Fqs-wQMbOsgDn9H9mmn9gcqvNWZSFmQbdtVjl12w&s=10);
+
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center top;
+
+            font-family: Arial, sans-serif;
+        }
+
+
+        /* HEADER */
+
+        header {
+            width: 100%;
+
+            padding: 20px 50px;
+
+            background-color: rgba(255, 255, 255, 0.12);
+
+            border: 1px solid rgba(255, 255, 255, 0.25);
+
+            backdrop-filter: blur(10px);
+
+            box-shadow:
+                0 8px 30px rgba(0, 0, 0, 0.2),
+                inset 0 5px 10px rgba(255, 255, 255, 0.1);
+        }
+
+
+        /* NAVIGATION */
+
+        nav {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+        }
+
+
+        /* LOGO */
+
+       /* nav img {
+            width: 50px;
+            height: 50px;
+
+            object-fit: contain;
+        }
+
+
+        /* MAIN TITLE */
+
+        nav h2 {
+            color: rgb(61, 26, 2);
+
+            font-family: Georgia, 'Times New Roman', Times, serif;
+
+            margin-left: 10px;
+
+            margin-right: auto;
+             
+        }
+
+
+        /* MENU */
+
+        nav ul {
+            display: flex;
+
+            gap: 30px;
+
+            list-style: none;
+        }
+
+
+        /* LINKS */
+
+        nav a {
+            color: rgb(145, 142, 141);
+
+            text-decoration: none;
+
+            font-size: 17px;
+
+            transition: 0.3s;
+        }
+
+
+        /* HOVER */
+
+        nav a:hover {
+            color: rgb(9, 9, 10);
+        }
+
+
+        /* HOME */
+
+        .Ahome {
+            display: flex;
+        }
+
+
+        /* MAIN CONTAINER */
+
+        .container {
+
+            width: 500px;
+
+            min-height: 400px;
+
+            margin: 100px auto;
+
+            padding: 40px;
+
+            background-color: rgba(80, 28, 9, 0.15);
+
+            border: 1px solid rgba(255, 255, 255, 0.5);
+
+            border-radius: 20px;
+
+            backdrop-filter: blur(10px);
+
+            box-shadow:
+                0 8px 30px rgba(0, 0, 0, 0.2),
+                inset 0 1px 1px rgba(255, 255, 255, 0.2);
+
+            text-align: center;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            align-items: center;
+        }
+/* MAIN CONTAINER */*/
+
+.container {
+    width: 500px;
+    min-height: 400px;
+
+    /* Move box to left side */
+    position: absolute;
+    left: 5%;
+    top: 50%;
+
+    /* Keep it vertically centered */
+    transform: translateY(-50%);
+
+    padding: 40px;
+
+    background-color: rgba(255, 255, 255, 0.15);
+
+    border: 1px solid rgba(255, 255, 255, 0.5);
+
+    border-radius: 20px;
+
+    backdrop-filter: blur(10px);
+
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.2),
+        inset 0 1px 1px rgba(255, 255, 255, 0.2);
+
+    text-align: left;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+        /* NATURAL VIEW */
+
+        .words {
+
+            font-family: playfair display, serif;
+
+            font-weight: 800;
+
+            font-style: normal;
+
+            font-size: 35px;
+
+            color: rgb(6, 5, 6);
+
+            margin-bottom: 25px;
+        }
+        
+        .box-img {
+           width: 200px;
+           height: 200px;
+           object-fit: cover;
+         border-radius: 12px;
+         margin-bottom: 15px;
+}
+
+        /* DESCRIPTION */
+
+        .description {
+
+            font-family: montserrat, serif;
+
+            font-size: 25px;
+
+            line-height: 1.6;
+
+            color: rgb(7, 7, 8);
+
+        }
+
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- HEADER -->
+
+    <header>
+
+        <nav>
+
+            
+
+            <h2>Coffee<br>time</h2>
+
+
+            <ul>
+
+                <li>
+                    <a href="#" class="Ahome">Home</a>
+                </li>
+
+                <li>
+                    <a href="#">About-Us</a>
+                </li>
+
+                <li>
+                    <a href="#">Services</a>
+                </li>
+
+                <li>
+                    <a href="#">Contact</a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- MAIN GLASS CONTAINER -->
+<div class="container">
+
+    <!-- 1. Title -->
+    <h1 class="words">Cozy Coffee</h1>
+
+    <!-- 2. IMAGE-A INGA ADD PANNUNGA -->
+    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=400&auto=format&fit=crop" alt="Coffee Cup" class="box-img">
+
+    <!-- 3. Quote -->
+    <p class="description">
+        "Coffee makes the day<br>bitter to better"
+    </p>
+
+</div>
+
+  
+
+</body>
+
+</html>

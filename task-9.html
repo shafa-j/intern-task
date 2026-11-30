@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>JavaScript Example</title>
+
+    <style>
+        body.paused {
+            filter: brightness(70%);
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>What Can JavaScript Do?</h2>
+
+    <input type="number" id="name">
+    <button onclick="showname()">Submit</button>
+
+    <p id="log">This document has focus. Click outside the document to lose focus.</p>
+
+    <p id="demo">JavaScript can change HTML content.</p>
+
+    <p id="ex"></p>
+
+    <p id="function"></p>
+
+    <button type="button"
+        onclick="document.getElementById('demo').innerHTML='Hello JavaScript!'">
+        Click Me!
+    </button>
+
+    <button type="button"
+        onclick="document.getElementById('demo').style.fontSize='35px'">
+        Click Me!
+    </button>
+
+    <button type="button"
+        onclick="document.getElementById('demo').style.display='none'">
+        Click Me!
+    </button>
+
+    <button type="button"
+        onclick="document.getElementById('demo').style.display='block'">
+        Click Me!
+    </button>
+
+    <button type="button" onclick="sample()">function</button>
+
+    <p id="result"></p>
+
+
+    <script>
+
+        // Submit button
+        function showname() {
+
+            let name = Number(
+                document.getElementById("name").value
+            );
+
+            console.log(name);
+
+            document.getElementById("result").innerHTML = name;
+        }
+
+
+        // Hello JavaScript
+        document.getElementById("ex").innerHTML =
+            "<h2><a href='https://www.google.com'>Hello JavaScript!</a>";
+
+
+        // Console
+        console.log(5 + 6);
+
+
+        // Function
+        function sample() {
+
+            document.getElementById("function").innerHTML =
+                "Hello JavaScript!";
+
+        }
+
+
+        // Browser width and height
+        document.getElementById("function").innerHTML =
+            "Browser inner window width: " +
+            window.innerWidth +
+            "px<br>" +
+
+            "Browser inner window height: " +
+            window.innerHeight +
+            "px";
+
+
+        // Log
+        const log = document.getElementById("log");
+
+
+        // Focus Lost
+        function pause() {
+
+            document.body.classList.add("paused");
+
+            log.textContent = "FOCUS LOST!";
+
+        }
+
+
+        // Focus Gained
+        function play() {
+
+            document.body.classList.remove("paused");
+
+            log.textContent =
+                "This document has focus. Click outside the document to lose focus.";
+
+        }
+
+
+        // Detect focus lost
+        window.addEventListener("blur", pause);
+
+
+        // Detect focus gained
+        window.addEventListener("focus", play);
+
+    </script>
+
+</body>
+
+</html>

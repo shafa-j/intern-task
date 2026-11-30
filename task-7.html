@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS LaunchPad - Master JavaScript (Beginner to Pro)</title>
+    
+    <!-- Google Fonts for Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* Modern Dark Color Palette & Variables */
+        :root {
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --accent-yellow: #facc15;
+            --accent-purple: #a855f7;
+            --accent-green: #22c55e;
+            --accent-cyan: #06b6d4;
+            --accent-red: #ef4444;
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --code-bg: #0b0f19;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header Layout */
+        header {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            background: var(--accent-yellow);
+            color: #000;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-weight: 900;
+            box-shadow: 0 0 15px rgba(250, 204, 21, 0.4);
+        }
+
+        .progress-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .progress-bar {
+            width: 140px;
+            height: 8px;
+            background: #334155;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 7%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-purple), var(--accent-cyan));
+            border-radius: 10px;
+            transition: width 0.4s ease;
+        }
+
+        /* App Layout */
+        .app-layout {
+            display: flex;
+            flex: 1;
+        }
+
+        /* Sidebar Navigation */
+        aside.sidebar {
+            width: 310px;
+            background: rgba(15, 23, 42, 0.95);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 25px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            overflow-y: auto;
+            max-height: calc(100vh - 65px);
+        }
+
+        .sidebar-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            margin: 15px 0 8px 0;
+            font-weight: 800;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            color: var(--text-muted);
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 13px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            transform: translateX(4px);
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(6, 182, 212, 0.2));
+            border: 1px solid var(--accent-purple);
+            color: #fff;
+        }
+
+        /* Content Area */
+        main.content {
+            flex: 1;
+            padding: 40px;
+            max-width: 950px;
+            margin: 0 auto;
+        }
+
+        .hero-card {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 35px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-card::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 150px;
+            height: 150px;
+            background: var(--accent-yellow);
+            filter: blur(80px);
+            opacity: 0.2;
+        }
+
+        .tag {
+            display: inline-block;
+            background: rgba(250, 204, 21, 0.15);
+            color: var(--accent-yellow);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            background: linear-gradient(90deg, #fff, var(--text-muted));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p.desc {
+            color: var(--text-muted);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* Code Block Playground */
+        .code-playground {
+            background: var(--code-bg);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            margin: 25px 0 15px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .code-header {
+            background: #161e2e;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .red { background: #ef4444; }
+        .yellow { background: #f59e0b; }
+        .green { background: #10b981; }
+
+        pre code {
+            font-family: 'Fira Code', monospace;
+            padding: 20px;
+            display: block;
+            color: #e2e8f0;
+            font-size: 14px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+        }
+
+        .keyword { color: var(--accent-purple); font-weight: bold; }
+        .function { color: var(--accent-cyan); }
+        .string { color: var(--accent-yellow); }
+        .comment { color: #64748b; font-style: italic; }
+
+        /* Output Window */
+        .console-output {
+            background: #000;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 15px 20px;
+            font-family: 'Fira Code', monospace;
+            font-size: 13px;
+            color: var(--accent-green);
+            margin-bottom: 25px;
+            display: none;
+            box-shadow: inset 0 2px 6px rgba(0,0,0,0.8);
+            white-space: pre-wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-yellow), #eab308);
+            color: #000;
+            font-weight: 700;
+            padding: 12px 24px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(250, 204, 21, 0.3);
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(250, 204, 21, 0.4);
+        }
+
+        /* Quiz Box */
+        .quiz-section {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 25px;
+            margin-top: 35px;
+        }
+
+        .quiz-option {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-top: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 14px;
+        }
+
+        .quiz-option:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--accent-cyan);
+        }
+
+        .quiz-feedback {
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="logo">
+            <span class="logo-icon">JS</span> LaunchPad
+        </div>
+        <div class="progress-container">
+            <span style="font-size: 12px; font-weight: 600;">Course Mastery</span>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <span style="font-size: 12px; color: var(--accent-cyan); font-weight: 700;" id="progressText">7%</span>
+        </div>
+    </header>
+
+    <!-- Main Workspace Layout -->
+    <div class="app-layout">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-title">1. BASIC FUNDAMENTALS</div>
+            <div class="nav-item active" onclick="loadLesson(0)"><span>01.</span> JS Introduction</div>
+            <div class="nav-item" onclick="loadLesson(1)"><span>02.</span> Variables (let, const)</div>
+            <div class="nav-item" onclick="loadLesson(2)"><span>03.</span> Primitive Data Types</div>
+            <div class="nav-item" onclick="loadLesson(3)"><span>04.</span> Operators & Logic</div>
+            <div class="nav-item" onclick="loadLesson(4)"><span>05.</span> Control Flow (If/Else)</div>
+
+            <div class="sidebar-title">2. CORE STRUCTURES</div>
+            <div class="nav-item" onclick="loadLesson(5)"><span>06.</span> Functions & Scope</div>
+            <div class="nav-item" onclick="loadLesson(6)"><span>07.</span> Arrays & Iteration</div>
+            <div class="nav-item" onclick="loadLesson(7)"><span>08.</span> Objects & Methods</div>
+            <div class="nav-item" onclick="loadLesson(8)"><span>09.</span> DOM Manipulation</div>
+
+            <div class="sidebar-title">3. MODERN PRO JS (ES6+)</div>
+            <div class="nav-item" onclick="loadLesson(9)"><span>10.</span> Destructuring & Spread</div>
+            <div class="nav-item" onclick="loadLesson(10)"><span>11.</span> Functional Array Methods</div>
+            <div class="nav-item" onclick="loadLesson(11)"><span>12.</span> Closures & Lexical Scope</div>
+            <div class="nav-item" onclick="loadLesson(12)"><span>13.</span> Promises & Async/Await</div>
+            <div class="nav-item" onclick="loadLesson(13)"><span>14.</span> Error Handling (Try/Catch)</div>
+            <div class="nav-item" onclick="loadLesson(14)"><span>15.</span> OOP & ES6 Classes</div>
+        </aside>
+
+        <!-- Main Content Workspace -->
+        <main class="content">
+            
+            <div class="hero-card">
+                <span class="tag" id="lessonTag">LESSON 1</span>
+                <h1 id="lessonTitle">Introduction to JavaScript</h1>
+                <p class="desc" id="lessonDesc">
+                    JavaScript is the core programming language of the modern web.
+                </p>
+            </div>
+
+            <!-- Code Editor View -->
+            <div class="code-playground">
+                <div class="code-header">
+                    <div class="dots">
+                        <div class="dot red"></div>
+                        <div class="dot yellow"></div>
+                        <div class="dot green"></div>
+                    </div>
+                    <span style="font-size: 12px; color: var(--text-muted); font-family: 'Fira Code', monospace;" id="fileName">script.js</span>
+                </div>
+                <pre><code id="codeBlock"></code></pre>
+            </div>
+
+            <!-- Output Console -->
+            <div class="console-output" id="consoleOutput"></div>
+
+            <div class="action-area">
+                <button class="btn-primary" onclick="executeCode()">▶ Run Code</button>
+            </div>
+
+            <!-- Knowledge Check Quiz -->
+            <div class="quiz-section">
+                <h3 style="font-size: 16px; margin-bottom: 5px;">Test Your Knowledge 💡</h3>
+                <p style="font-size: 13px; color: var(--text-muted);" id="quizQuestion"></p>
+                <div id="quizOptions"></div>
+                <div class="quiz-feedback" id="quizFeedback"></div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- JavaScript Data Engine -->
+    <script>
+        const lessons = [
+            {
+                tag: "BASIC • LESSON 1",
+                title: "Introduction to JavaScript",
+                desc: "JavaScript is lightweight, interpreted, and essential for modern web application logic. HTML builds structural elements, CSS styles them, and JS brings real-time behavior.",
+                file: "intro.js",
+                code: `<span class="comment">// 1. Printing output to browser console</span>
+<span class="keyword">let</span> message = <span class="string">"Hello Developer! Welcome to Professional JS."</span>;
+<span class="function">console</span>.log(message);`,
+                output: "> Hello Developer! Welcome to Professional JS.",
+                progress: 7,
+                quiz: {
+                    q: "What role does JavaScript play in web development?",
+                    options: ["Page layout and HTML structure", "Dynamic interactivity and application logic", "Styling colors and fonts"],
+                    answer: 1
+                }
+            },
+            {
+                tag: "BASIC • LESSON 2",
+                title: "Variables (let, const)",
+                desc: "Variables are named memory slots. Modern JavaScript uses <b>const</b> for values that remain fixed and <b>let</b> for re-assignable values. Avoid using legacy <code>var</code> due to scope issues.",
+                file: "variables.js",
+                code: `<span class="keyword">let</span> score = <span class="string">100</span>;
+<span class="keyword">const</span> maxScore = <span class="string">500</span>;
+
+score = score + <span class="string">50</span>; <span class="comment">// Allowed</span>
+
+<span class="function">console</span>.log(<span class="string">"Current Score: "</span> + score + <span class="string">"/"</span> + maxScore);`,
+                output: "> Current Score: 150/500",
+                progress: 13,
+                quiz: {
+                    q: "Which variable declaration prevents variable re-assignment?",
+                    options: ["var", "let", "const"],
+                    answer: 2
+                }
+            },
+            {
+                tag: "BASIC • LESSON 3",
+                title: "Primitive Data Types",
+                desc: "JavaScript contains 7 primitive data types: <code>String</code>, <code>Number</code>, <code>Boolean</code>, <code>Null</code>, <code>Undefined</code>, <code>Symbol</code>, and <code>BigInt</code>.",
+                file: "datatypes.js",
+                code: `<span class="keyword">let</span> title = <span class="string">"Pro JS"</span>;      <span class="comment">// String</span>
+<span class="keyword">let</span> price = <span class="string">49.99</span>;         <span class="comment">// Number</span>
+<span class="keyword">let</span> isAvailable = <span class="keyword">true</span>;    <span class="comment">// Boolean</span>
+<span class="keyword">let</span> emptyValue = <span class="keyword">null</span>;     <span class="comment">// Null</span>
+
+<span class="function">console</span>.log(<span class="keyword">typeof</span> title, <span class="keyword">typeof</span> price, <span class="keyword">typeof</span> isAvailable, <span class="keyword">typeof</span> emptyValue);`,
+                output: "> string number boolean object",
+                progress: 20,
+                quiz: {
+                    q: "What does the `typeof null` expression evaluate to due to a legacy JS behavior?",
+                    options: ["null", "object", "undefined"],
+                    answer: 1
+                }
+            },
+            {
+                tag: "BASIC • LESSON 4",
+                title: "Operators & Logical Operations",
+                desc: "Perform calculations using arithmetic operators (+, -, *, /) and comparison operators. Always use strict equality <code>===</code> instead of loose equality <code>==</code>.",
+                file: "operators.js",
+                code: `<span class="keyword">let</span> num1 = <span class="string">10</span>;
+<span class="keyword">let</span> num2 = <span class="string">"10"</span>;
+
+<span class="function">console</span>.log(<span class="string">"Loose Equal (==): "</span> + (num1 == num2));
+<span class="function">console</span>.log(<span class="string">"Strict Equal (===): "</span> + (num1 === num2));`,
+                output: "> Loose Equal (==): true\n> Strict Equal (===): false",
+                progress: 26,
+                quiz: {
+                    q: "Why is strict equality (===) preferred in professional code?",
+                    options: ["It converts types before comparison", "It checks both value equality and data type equality", "It executes faster in browsers"],
+                    answer: 1
+                }
+            },
+            {
+                tag: "BASIC • LESSON 5",
+                title: "Control Flow (If/Else & Switch)",
+                desc: "Control statements let your code make decisions and execute specific blocks depending on evaluated conditions.",
+                file: "controlflow.js",
+                code: `<span class="keyword">let</span> userRole = <span class="string">"admin"</span>;
+
+<span class="keyword">if</span> (userRole === <span class="string">"admin"</span>) {
+    <span class="function">console</span>.log(<span class="string">"Access Level: Full Admin Control Granted"</span>);
+} <span class="keyword">else</span> {
+    <span class="function">console</span>.log(<span class="string">"Access Level: Standard User Restricted"</span>);
+}`,
+                output: "> Access Level: Full Admin Control Granted",
+                progress: 33,
+                quiz: {
+                    q: "Which keyword handles default execution if no matching cases are found in a switch statement?",
+                    options: ["else", "default", "fallback"],
+                    answer: 1
+                }
+            },
+            {
+                tag: "CORE • LESSON 6",
+                title: "Functions & Scope",
+                desc: "Functions organize code into reusable blocks. Modern ES6 introduces concise Arrow Functions with lexical <code>this</code> binding.",
+                file: "functions.js",
+                code: `<span class="comment">// ES6 Arrow Function Syntax</span>
+<span class="keyword">const</span> multiply = (a, b) => a * b;
+
+<span class="keyword">let</span> product = <span class="function">multiply</span>(<span class="string">6</span>, <span class="string">7</span>);
+<span class="function">console</span>.log(<span class="string">"Product Result: "</span> + product);`,
+                output: "> Product Result: 42",
+                progress: 40,
+                quiz: {
+                    q: "How are ES6 Arrow Functions written?",
+                    options: ["function myFunc() {}", "const myFunc = () => {}", "def myFunc():"],
+                    answer: 1
+                }
+            },
+            {
+                tag: "CORE • LESSON 7",
+                title: "Arrays & Iteration",
+                desc: "Arrays store indexed sequences of items. Use loops or array methods like <code>forEach</code> to iterate over elements cleanly.",
+                file: "arrays.js",
+                code: `<span class="keyword">const</span> techStack = [<span class="string">"JavaScript"</span>, <span class="string">"React"</span>, <span class="string">"Node.js"</span>];
+
+techStack.<span class="function">push</span>(<span class="string">"TypeScript"</span>); <span class="comment">// Append item</span>
+
+techStack.<span class="function">forEach</span>((item, index) => {
+    <span class="function">console</span>.log(index + <span class="string">": "</span> + item);
+});`,
+                output: "> 0: JavaScript\n> 1: React\n> 2: Node.js\n> 3: TypeScript",
+                progress: 46,
+                quiz: {
+                    q: "Which method appends a new element to the end of an array?",
+                    options: [".pop()", ".push()", ".unshift()"],
+                    answer: 1
+                }
+            },
+            {
+                tag: "CORE • LESSON 8",
+                title: "Objects & Methods",
+                desc: "Objects store key-value properties and methods. They represent real-world entities and complex structured data.",
+                file: "objects.js",
+                code: `<span class="keyword">const</span> developer = {
+    name: <span class="string">"Suresh"</span>,
+    role: <span class="string">"Frontend Engineer"</span>,
+    greet() {
+        <span class="keyword">return</span> <span class="string">"Hi, I'm "</span> + <span class="keyword">this</span>.name;
+    }
+};
+
+<span class="function">console</span>.log(developer.<span class="function">greet</span>());`,
+                output: "> Hi, I'm Suresh",
+                progress: 53,
+                quiz: {
+                    q: "Inside an object method, what does the keyword `this` refer to?",
+                    options: ["The global window object", "The owner object itself", "The parent HTML document"],
+                    answer: 1
+                }
+            },
+            {
+                tag: "CORE • LESSON 9",
+                title: "DOM Manipulation & Events",
+                desc: "The Document Object Model (DOM) represents the page structure. JS can attach event listeners to handle button clicks and UI updates.",
+                file: "dom.js",
+                code: `<span class="comment">// Modern DOM event registration structure</span>
+<span class="keyword">const</span> buttonState = { clicked: <span class="keyword">true</span> };
+
+<span class="keyword">if</span> (buttonState.clicked) {
+    <span class="function">console</span>.log(<span class="string">"UI State: Button Clicked -> Theme Toggled!"</span>);
+}`,
+                output: "> UI State: Button Clicked -> Theme Toggled!",
+                progress: 60,
+                quiz: {
+                    q: "Which modern DOM method selects the first element matching a CSS selector?",
+                    options: ["document.getElementById()", "document.querySelector()", "document.getElementByClass()"],
+                    answer: 1
+                }
+            },
+            {
+                tag: "PRO JS • LESSON 10",
+                title: "Destructuring & Spread Operator",
+                desc: "ES6 Destructuring unpacks values from arrays or properties from objects into distinct variables efficiently. The Spread operator (<code>...</code>) copies or merges data.",
+                file: "es6features.js",
+                code: `<span class="keyword">const</span> user = { id: <span class="string">101</span>, username: <span class="string">"coder_01"</span>, role: <span class="string">"Admin"</span> };
+
+<span class="comment">// Destructuring assignment</span>
+<span class="keyword">const</span> { username, role } = user;
+<span class="function">console</span>.log(<span class="string">"User: "</span> + username + <span class="string">" ("</span> + role + <span class="string">")"</span>);
+
+<span class="comment">// Array Spread</span>
+<span class="keyword">const</span> arr1 = [<span class="string">1</span>, <span class="string">2</span>];
+<span class="keyword">const</span> arr2 = [...arr1, <span class="string">3</span>, <span class="string">4</span>];
+<span class="function">console</span>.log(<span class="string">"Merged Array: "</span> + arr2.<span class="function">join</span>(<span class="string">", "</span>));`,
+                output: "> User: coder_01 (Admin)\n> Merged Array: 1, 2, 3, 4",
+                progress: 66,
+                quiz: {
+                    q: "What operator is represented by three consecutive dots (`...`) in ES6?",
+                    options: ["Rest/Spread Operator", "Ternary Operator", "Nullish Coalescing Operator"],
+                    answer: 0
+                }
+            },
+            {
+                tag: "PRO JS • LESSON 11",
+                title: "Functional Array Methods",
+                desc: "Professional developers use declarative higher-order array methods like <code>map</code>, <code>filter</code>, and <code>reduce</code> to transform collections without mutation.",
+                file: "functional.js",
+                code: `<span class="keyword">const</span> numbers = [<span class="string">10</span>, <span class="string">20</span>, <span class="string">30</span>, <span class="string">40</span>];
+
+<span class="comment">// Filter numbers > 15 and double them</span>
+<span class="keyword">const</span> processed = numbers
+    .<span class="function">filter</span>(n => n > <span class="string">15</span>)
+    .<span class="function">map</span>(n => n * <span class="string">2</span>);
+
+<span class="function">console</span>.log(<span class="string">"Result: "</span> + processed.<span class="function">join</span>(<span class="string">", "</span>));`,
+                output: "> Result: 40, 60, 80",
+                progress: 73,
+                quiz: {
+                    q: "Which array method creates a new array with elements that pass a test condition?",
+                    options: [".map()", ".filter()", ".reduce()"],
+                    answer: 1
+                }
+            },
+            {
+                tag: "PRO JS • LESSON 12",
+                title: "Closures & Lexical Scope",
+                desc: "A closure gives an inner function access to an outer function's scope even after the outer function has finished executing. Essential for data privacy.",
+                file: "closures.js",
+                code: `<span class="keyword">function</span> <span class="function">createCounter</span>() {
+    <span class="keyword">let</span> count = <span class="string">0</span>;
+    <span class="keyword">return</span> <span class="keyword">function</span>() {
+        count++;
+        <span class="keyword">return</span> count;
+    };
+}
+
+<span class="keyword">const</span> counter = <span class="function">createCounter</span>();
+<span class="function">console</span>.log(<span class="string">"Count 1: "</span> + <span class="function">counter</span>());
+<span class="function">console</span>.log(<span class="string">"Count 2: "</span> + <span class="function">counter</span>());`,
+                output: "> Count 1: 1\n> Count 2: 2",
+                progress: 80,
+                quiz: {
+                    q: "What capability does a Closures retain in JavaScript?",
+                    options: ["Access to global HTML variables only", "Access to the outer lexical environment after execution", "Direct access to backend database connections"],
+                    answer: 1
+                }
+            },
+            {
+                tag: "PRO JS • LESSON 13",
+                title: "Promises & Async/Await",
+                desc: "JavaScript is single-threaded. Async code handles network requests smoothly using Promises and clean <code>async/await</code> syntax.",
+                file: "async.js",
+                code: `<span class="comment">// Simulating an API Fetch operation</span>
+<span class="keyword">const</span> fetchData = () => <span class="keyword">new</span> <span class="function">Promise</span>(resolve => {
+    <span class="function">setTimeout</span>(() => <span class="function">resolve</span>({ status: <span class="string">200</span>, data: <span class="string">"User Profile"</span> }), <span class="string">300</span>);
+});
+
+<span class="keyword">async</span> <span class="keyword">function</span> <span class="function">loadUser</span>() {
+    <span class="function">console</span>.log(<span class="string">"Fetching data..."</span>);
+    <span class="keyword">let</span> res = <span class="keyword">await</span> <span class="function">fetchData</span>();
+    <span class="function">console</span>.log(<span class="string">"API Response: "</span> + res.data);
+}
+
+<span class="function">loadUser</span>();`,
+                output: "> Fetching data...\n> API Response: User Profile",
+                progress: 86,
+                quiz: {
+                    q: "What keyword pauses execution inside an async function until a Promise resolves?",
+                    options: ["wait", "await", "pause"],
+                    answer: 1
+                }
+            },
+            {
+                tag: "PRO JS • LESSON 14",
+                title: "Error Handling (Try/Catch)",
+                desc: "Production software prevents crashing by handling runtime errors safely using <code>try...catch...finally</code> blocks.",
+                file: "errorhandling.js",
+                code: `<span class="keyword">try</span> {
+    <span class="function">console</span>.log(<span class="string">"Attempting risky operation..."</span>);
+    <span class="keyword">throw</span> <span class="keyword">new</span> <span class="function">Error</span>(<span class="string">"Network Timeout Failure"</span>);
+} <span class="keyword">catch</span> (err) {
+    <span class="function">console</span>.log(<span class="string">"Caught Exception: "</span> + err.message);
+} <span class="keyword">finally</span> {
+    <span class="function">console</span>.log(<span class="string">"Cleanup executed automatically."</span>);
+}`,
+                output: "> Attempting risky operation...\n> Caught Exception: Network Timeout Failure\n> Cleanup executed automatically.",
+                progress: 93,
+                quiz: {
+                    q: "Which block always executes regardless of whether an error was thrown or caught?",
+                    options: ["try", "catch", "finally"],
+                    answer: 2
+                }
+            },
+            {
+                tag: "PRO JS • LESSON 15",
+                title: "OOP & ES6 Classes",
+                desc: "Object-Oriented Programming uses ES6 Classes to build modular software architecture with constructors, inheritance (<code>extends</code>), and encapsulations.",
+                file: "classes.js",
+                code: `<span class="keyword">class</span> Employee {
+    <span class="function">constructor</span>(name, salary) {
+        <span class="keyword">this</span>.name = name;
+        <span class="keyword">this</span>.salary = salary;
+    }
+
+    <span class="function">getDetails</span>() {
+        <span class="keyword">return</span> <span class="string">"Employee: "</span> + <span class="keyword">this</span>.name + <span class="string">" | Salary: $"</span> + <span class="keyword">this</span>.salary;
+    }
+}
+
+<span class="keyword">const</span> emp1 = <span class="keyword">new</span> <span class="function">Employee</span>(<span class="string">"Anitha"</span>, <span class="string">85000</span>);
+<span class="function">console</span>.log(emp1.<span class="function">getDetails</span>());`,
+                output: "> Employee: Anitha | Salary: $85000",
+                progress: 100,
+                quiz: {
+                    q: "Which method initializes instance properties inside an ES6 Class?",
+                    options: ["constructor()", "init()", "create()"],
+                    answer: 0
+                }
+            }
+        ];
+
+        let currentLesson = 0;
+
+        function loadLesson(index) {
+            currentLesson = index;
+            const data = lessons[index];
+
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach((item, i) => {
+                if(i === index) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+
+            document.getElementById('lessonTag').innerText = data.tag;
+            document.getElementById('lessonTitle').innerHTML = data.title;
+            document.getElementById('lessonDesc').innerHTML = data.desc;
+            document.getElementById('fileName').innerText = data.file;
+            document.getElementById('codeBlock').innerHTML = data.code;
+
+            document.getElementById('progressFill').style.width = data.progress + "%";
+            document.getElementById('progressText').innerText = data.progress + "%";
+
+            document.getElementById('consoleOutput').style.display = 'none';
+
+            loadQuiz(data.quiz);
+        }
+
+        function loadQuiz(quizData) {
+            document.getElementById('quizQuestion').innerText = quizData.q;
+            const optionsContainer = document.getElementById('quizOptions');
+            const feedback = document.getElementById('quizFeedback');
+            
+            optionsContainer.innerHTML = '';
+            feedback.innerText = '';
+
+            quizData.options.forEach((opt, idx) => {
+                const btn = document.createElement('div');
+                btn.className = 'quiz-option';
+                btn.innerText = (idx + 1) + ". " + opt;
+                btn.onclick = () => checkQuiz(idx, quizData.answer);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function checkQuiz(selected, correct) {
+            const feedback = document.getElementById('quizFeedback');
+            if(selected === correct) {
+                feedback.style.color = "var(--accent-green)";
+                feedback.innerText = "✓ Correct! Excellent comprehension.";
+            } else {
+                feedback.style.color = "var(--accent-red)";
+                feedback.innerText = "✗ Incorrect option. Review the topic and try again.";
+            }
+        }
+
+        function executeCode() {
+            const outputBox = document.getElementById('consoleOutput');
+            outputBox.style.display = 'block';
+            outputBox.innerText = "Executing JS Engine...";
+            
+            setTimeout(() => {
+                outputBox.innerText = lessons[currentLesson].output;
+            }, 200);
+        }
+
+        // Initialize Lesson 1 by default
+        loadLesson(0);
+    </script>
+
+</body>
+</html>
