@@ -8,31 +8,34 @@
     <title>Glass Container</title>
 
     <link href="css/style.css" rel="stylesheet">
-</head>
+
 
 <style>
     body {
         margin: 0;
+        min-height: 100vh;
         background-color: blueviolet;
-        height: 100vh;
         background-image:url(https://picjumbo.com/wp-content/uploads/picjumbo-premium-watercolor-backgrounds-26.jpeg);
-        display: flex;
         background-size: cover;
         background-repeat:no-repeat ;
+        background-position: center;
+        display: flex;
         justify-content: center;
         align-items: center;
+        font-family: Arial, sans-serif;
     }
 
     .container {
         width: 400px;
-        height: 500px;
-
+        max-width: 90%;
+        min-height: 300px;
+        padding: 28px;
         background-color: rgba(206, 190, 190, 0.71);
-
         display: flex;
+        flex-direction: column;
         justify-content: center;
         align-items: center;
-
+        gap: 14px;
         border-radius: 20px;
         border: 1px solid rgba(247, 238, 238, 0.3);
 
@@ -40,14 +43,39 @@
 
         box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2),
                     inset 0 1px 1px rgba(255, 255, 255, 0.2);
+        box-sizing: border-box;            
+    }
+    .container h1 {
+        margin: 0;
+        font-size: 1.6rem;
+        color: #1f1b24;
+    }
+
+    .container p{
+        margin: 0;
+        font-size: 1rem;
+        line-height: 1.5;
+        color: #2c2633;
+    }
+    .btn {
+        margin-top: 6px;
+        padding: 10px 20px;
+        border-radius: 10px;
+        background-color: #1f1b24;
+        color: #ffffff;
+        text-decoration: none;
+        display: inline-block;
     }
 </style>
+</head>
 
 <body>
-
-    <div class="container">
-        hello
-    </div>
+    
+   <main class="container">
+    <h1>Glassmorphism Card</h1>
+    <p>Frosted surface effect layered over a watercolor background using backdrop blur and subtle borders.</p>
+    <a href="#details" class="btn">Explore More</a>
+   </main>
 
 </body>
 </html>
