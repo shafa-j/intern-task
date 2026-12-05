@@ -4,11 +4,13 @@
     <title>Orange Box Design</title>
 
     <style>
+        @media (max-width: 600px) {
         .container {
-            width: 700px;
-            height: 500px;
+            max-width: 700px; 
+            min-height: 500px;height: auto;
             background-color: orangered;
             position: relative;
+            box-sizing: border-box;
         }
 
         .box {
@@ -60,6 +62,7 @@
             transform: translate(-50%, -50%);
             background-color: #55d3b0;
         }
+    }
     </style>
 </head>
 
